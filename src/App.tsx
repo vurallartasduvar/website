@@ -1,9 +1,12 @@
+
 import { useEffect, useState } from "react";
 import {
   BrickWall, Shovel, Home, Trees, Gem, Landmark, Phone, MessageCircle,
   MapPin, X, ChevronLeft, ChevronRight, Menu, Check, ArrowRight, Handshake, Waves,
 } from "lucide-react";
 import { walls, houses, type Photo } from "./gallery";
+
+const IMG = `${import.meta.env.BASE_URL}img/`;
 
 const PHONE = "0544 717 04 49";
 const TEL = "tel:+905447170449";
@@ -46,9 +49,12 @@ function Logo() {
     <a className="logo" href="#top" aria-label="Vurallar Taş Duvar İnşaat – Ana Sayfa">
       <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
         <g fill="#e3a72f">
-          <rect x="3" y="8" width="20" height="12" rx="2.5" /><rect x="26" y="8" width="19" height="12" rx="2.5" />
-          <rect x="3" y="23" width="11" height="12" rx="2.5" /><rect x="17" y="23" width="20" height="12" rx="2.5" />
-          <rect x="40" y="23" width="5" height="12" rx="2.5" /><rect x="3" y="38" width="42" height="4" rx="2" />
+          <rect x="3" y="8" width="20" height="12" rx="2.5" />
+          <rect x="26" y="8" width="19" height="12" rx="2.5" />
+          <rect x="3" y="23" width="11" height="12" rx="2.5" />
+          <rect x="17" y="23" width="20" height="12" rx="2.5" />
+          <rect x="40" y="23" width="5" height="12" rx="2.5" />
+          <rect x="3" y="38" width="42" height="4" rx="2" />
         </g>
       </svg>
       <span><b>VURALLAR</b><small>TAŞ DUVAR İNŞAAT</small></span>
@@ -61,7 +67,7 @@ function Gallery({ list, label, onOpen }: { list: Photo[]; label: string; onOpen
     <div className="masonry">
       {list.map((p, i) => (
         <button key={p.id} className="tile" onClick={() => onOpen(i)} aria-label={`${label} fotoğrafını büyüt`}>
-          <img src={`/img/${p.id}-t.webp`} width={p.w} height={p.h} loading="lazy" alt={`${label} – İzmir Vurallar`} />
+          <img src={`${IMG}${p.id}-t.webp`} width={p.w} height={p.h} loading="lazy" alt={`${label} – İzmir Vurallar`} />
         </button>
       ))}
     </div>
@@ -70,6 +76,7 @@ function Gallery({ list, label, onOpen }: { list: Photo[]; label: string; onOpen
 
 function Lightbox({ list, index, setIndex }: { list: Photo[]; index: number | null; setIndex: (i: number | null) => void }) {
   const [x0, setX0] = useState<number | null>(null);
+
   useEffect(() => {
     if (index === null) return;
     const n = list.length;
@@ -80,22 +87,33 @@ function Lightbox({ list, index, setIndex }: { list: Photo[]; index: number | nu
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", key);
-    return () => { window.removeEventListener("keydown", key); document.body.style.overflow = ""; };
+    return () => {
+      window.removeEventListener("keydown", key);
+      document.body.style.overflow = "";
+    };
   }, [index, list, setIndex]);
+
   if (index === null) return null;
   const n = list.length;
+
   return (
-    <div className="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici" onClick={() => setIndex(null)}
+    <div
+      className="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Fotoğraf görüntüleyici"
+      onClick={() => setIndex(null)}
       onTouchStart={(e) => setX0(e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (x0 === null) return;
         const dx = e.changedTouches[0].clientX - x0;
         setX0(null);
         if (Math.abs(dx) > 50) setIndex(dx < 0 ? (index + 1) % n : (index - 1 + n) % n);
-      }}>
+      }}
+    >
       <button className="lb-close" onClick={() => setIndex(null)} aria-label="Kapat"><X /></button>
       <button className="lb-nav prev" onClick={(e) => { e.stopPropagation(); setIndex((index - 1 + n) % n); }} aria-label="Önceki"><ChevronLeft /></button>
-      <img src={`/img/${list[index].id}.webp`} alt="Vurallar proje fotoğrafı" onClick={(e) => e.stopPropagation()} />
+      <img src={`${IMG}${list[index].id}.webp`} alt="Vurallar proje fotoğrafı" onClick={(e) => e.stopPropagation()} />
       <button className="lb-nav next" onClick={(e) => { e.stopPropagation(); setIndex((index + 1) % n); }} aria-label="Sonraki"><ChevronRight /></button>
       <span className="lb-count">{index + 1} / {n}</span>
     </div>
@@ -107,15 +125,19 @@ export default function App() {
   const [folder, setFolder] = useState<"duvar" | "ev" | null>(null);
   const [open, setOpen] = useState<number | null>(null);
   const [scrolled, setScrolled] = useState(false);
+
   const list = folder === "ev" ? houses : walls;
+
   const go = (f: "duvar" | "ev" | null) => {
-    setFolder(f); setOpen(null);
+    setFolder(f);
+    setOpen(null);
     requestAnimationFrame(() => document.getElementById("projeler")?.scrollIntoView());
   };
 
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 40);
-    f(); window.addEventListener("scroll", f, { passive: true });
+    f();
+    window.addEventListener("scroll", f, { passive: true });
     return () => window.removeEventListener("scroll", f);
   }, []);
 
@@ -143,8 +165,8 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <picture>
-            <source media="(max-width: 700px)" srcSet="/img/hero-m.webp" />
-            <img src="/img/hero.webp" alt="Kırmızı tuğla sütunlu doğal taş bahçe duvarı" fetchPriority="high" />
+            <source media="(max-width: 700px)" srcSet={`${IMG}hero-m.webp`} />
+            <img src={`${IMG}hero.webp`} alt="Kırmızı tuğla sütunlu doğal taş bahçe duvarı" fetchPriority="high" />
           </picture>
           <div className="wrap hero-in">
             <p className="kicker"><i /> 30 Yıllık Saha Tecrübesi</p>
@@ -189,7 +211,7 @@ export default function App() {
             <div className="cards">
               {SERVICES.map(({ icon: Icon, title, img, text }) => (
                 <article key={title} className="card">
-                  <img src={`/img/${img}-t.webp`} alt={title} loading="lazy" width={800} height={600} />
+                  <img src={`${IMG}${img}-t.webp`} alt={title} loading="lazy" width={800} height={600} />
                   <div className="card-b">
                     <Icon size={26} strokeWidth={1.5} />
                     <h3>{title}</h3>
@@ -213,7 +235,7 @@ export default function App() {
                       <span className="f-tab">{f.title}</span>
                       <span className="f-body">
                         <span className="f-photos">
-                          {f.covers.map((c) => <img key={c} src={`/img/${c}-t.webp`} alt="" loading="lazy" />)}
+                          {f.covers.map((c) => <img key={c} src={`${IMG}${c}-t.webp`} alt="" loading="lazy" />)}
                         </span>
                         <span className="f-info">
                           <b>{f.title}</b>
