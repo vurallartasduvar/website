@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://DOMAIN.com.tr/sitemap.xml
+Sitemap: https://vurallartasduvar.com.tr/sitemap.xml
