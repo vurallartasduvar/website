@@ -21,7 +21,7 @@ const NAV = [
 const SERVICES = [
   { icon: BrickWall, title: "Taş Duvar Uygulamaları", img: "duvar-02", text: "Doğal taşın güzelliğini ustalıkla buluşturuyor, bahçelerinize ve yaşam alanlarınıza estetik kazandırıyoruz." },
   { icon: Landmark, title: "İstinat Duvarı", img: "duvar-15", text: "Arazi yapısına uygun, sağlamlık ve işçiliği ön planda tutan istinat duvarı uygulamaları gerçekleştiriyoruz." },
-  { icon: Home, title: "Taş Ev Yapımı", img: "ev-04", text: "Doğal taşın karakterini ve geleneksel ustalığı bir araya getirerek özgün taş evler inşa ediyoruz." },
+  { icon: Home, title: "Taş Ev Yapımı", img: "ev-04", text: "Doğal taşın karakterini ve geleneksel ustalığı bir araya getirerek özgün taş evler inşa ediyor, eski taş evleri restore ediyoruz." },
   { icon: Shovel, title: "Hafriyat ve İş Makinesi", img: "duvar-16", text: "Temel kazısı, dolgu, arazi temizliği, yol yapımı ve her türlü hafriyat işlerinizi profesyonel şekilde gerçekleştiriyoruz." },
   { icon: Trees, title: "Bahçe ve Çevre Düzenleme", img: "duvar-09", text: "Bahçe duvarları, arazi düzenleme ve yaşam alanlarınıza değer katan uygulamalar yapıyoruz." },
   { icon: Gem, title: "Özel Taş İşleri", img: "duvar-11", text: "Taşın her türüne, her ölçüsüne ve her projesine ustalıkla yön veriyoruz." },
@@ -172,7 +172,7 @@ export default function App() {
             <p className="kicker"><i /> 30 Yıllık Saha Tecrübesi</p>
             <h1>Taşa Yön Veriyoruz,<br />Emek Veriyoruz;<br /><em>Sanat İcra Ediyoruz.</em></h1>
             <p className="lead">
-              VURALLAR TAŞ DUVAR İNŞAAT olarak, taş duvar, hafriyat ve inşaat alanında kaliteli işçilikle kalıcı çözümler sunuyoruz.
+              VURALLAR TAŞ DUVAR İNŞAAT olarak Dikili ve Çandarlı'da taş duvar, istinat duvarı, taş ev yapımı ve restorasyonu yapıyoruz.
             </p>
             <div className="cta-row">
               <a className="btn gold" href={WA} target="_blank" rel="noopener">Teklif Alın <ArrowRight size={18} /></a>
@@ -263,7 +263,7 @@ export default function App() {
           <div className="wrap region-in">
             <div>
               <h2>Hizmet Bölgemiz: İzmir ve Tüm Ege Bölgesi</h2>
-              <p>İzmir başta olmak üzere Manisa, Aydın, Muğla, Balıkesir, Denizli ve Ege Bölgesi'nin tüm ilçelerine hizmet veriyoruz.</p>
+              <p>Dikili ve Çandarlı başta olmak üzere İzmir, Manisa, Aydın, Muğla, Balıkesir, Denizli ve Ege Bölgesi'nin tüm ilçelerine hizmet veriyoruz.</p>
               <p>Projeniz nerede olursa olsun, keşif ve fiyatlandırma için bizimle iletişime geçebilirsiniz.</p>
             </div>
             <ul className="chips">{REGIONS.map((r) => <li key={r}><MapPin size={16} />{r}</li>)}<li className="more">+ tüm Ege ilçeleri</li></ul>
